@@ -1,5 +1,5 @@
-import os
-from typing import AsyncIterator, final
+from collections.abc import AsyncIterator
+from typing import final
 
 from azure.core.exceptions import ResourceNotFoundError
 from azure.storage.blob.aio import ContainerClient
@@ -44,7 +44,7 @@ class AzureStorageBlobsAdapter(Adapter):
         self._client = client
 
     async def list(self, path: str) -> DirectoryListing:
-        if not path == "" and not path.endswith("/"):
+        if path != "" and not path.endswith("/"):
             path += "/"
 
         items: list[_FilesystemItem] = []

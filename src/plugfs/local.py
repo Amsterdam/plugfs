@@ -1,4 +1,5 @@
-from typing import AsyncIterator, final
+from collections.abc import AsyncIterator
+from typing import final
 
 import aiofiles
 from aiofiles.os import listdir, makedirs, remove

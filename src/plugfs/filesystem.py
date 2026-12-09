@@ -1,6 +1,6 @@
 from abc import ABCMeta, abstractmethod
-from collections.abc import Sequence
-from typing import AsyncIterator, final
+from collections.abc import AsyncIterator, Sequence
+from typing import final
 
 
 class _FilesystemItem:

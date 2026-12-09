@@ -1,5 +1,5 @@
 import os
-from typing import AsyncGenerator, AsyncIterator
+from collections.abc import AsyncGenerator, AsyncIterator
 
 import pytest
 from azure.core.exceptions import ResourceNotFoundError
@@ -10,7 +10,7 @@ from plugfs.filesystem import Directory, NotFoundException
 
 
 @pytest.fixture
-async def container_client() -> AsyncGenerator[ContainerClient, None]:
+async def container_client() -> AsyncGenerator[ContainerClient]:
     client = ContainerClient.from_connection_string(
         f"DefaultEndpointsProtocol=http;AccountName={os.getenv("AZURE_ACCOUNT_NAME")};"
         f"AccountKey={os.getenv("AZURE_ACCOUNT_KEY")};"
@@ -27,7 +27,7 @@ async def container_client() -> AsyncGenerator[ContainerClient, None]:
         await client.create_container()
 
         blob_client = client.get_blob_client("/1mb.bin")
-        with open(
+        with open(  # noqa: ASYNC230
             os.path.join(
                 os.path.abspath(os.path.dirname(__file__)), "resources", "1mb.bin"
             ),
@@ -36,7 +36,7 @@ async def container_client() -> AsyncGenerator[ContainerClient, None]:
             await blob_client.upload_blob(file)
 
         blob_client = client.get_blob_client("/10mb.bin")
-        with open(
+        with open(  # noqa: ASYNC230
             os.path.join(
                 os.path.abspath(os.path.dirname(__file__)), "resources", "10mb.bin"
             ),
@@ -45,7 +45,7 @@ async def container_client() -> AsyncGenerator[ContainerClient, None]:
             await blob_client.upload_blob(file)
 
         blob_client = client.get_blob_client("/directory/256kb.bin")
-        with open(
+        with open(  # noqa: ASYNC230
             os.path.join(
                 os.path.abspath(os.path.dirname(__file__)),
                 "resources",
@@ -57,7 +57,7 @@ async def container_client() -> AsyncGenerator[ContainerClient, None]:
             await blob_client.upload_blob(file)
 
         blob_client = client.get_blob_client("/directory/subdirectory/nested_file")
-        with open(
+        with open(  # noqa: ASYNC230
             os.path.join(
                 os.path.abspath(os.path.dirname(__file__)),
                 "resources",
