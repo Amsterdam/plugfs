@@ -44,7 +44,7 @@ class AzureStorageBlobsAdapter(Adapter):
         self._client = client
 
     async def list(self, path: str) -> DirectoryListing:
-        if not path == "" and not path.endswith("/"):
+        if path != "" and not path.endswith("/"):
             path += "/"
 
         items: list[_FilesystemItem] = []
