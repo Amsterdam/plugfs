@@ -1,5 +1,5 @@
-import os
-from typing import AsyncIterator, final
+from collections.abc import AsyncIterator
+from typing import final
 
 from azure.core.exceptions import ResourceNotFoundError
 from azure.storage.blob.aio import ContainerClient

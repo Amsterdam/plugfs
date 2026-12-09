@@ -1,5 +1,5 @@
 import os
-from typing import AsyncGenerator, AsyncIterator
+from collections.abc import AsyncGenerator, AsyncIterator
 
 import pytest
 from azure.core.exceptions import ResourceNotFoundError
@@ -10,7 +10,7 @@ from plugfs.filesystem import Directory, NotFoundException
 
 
 @pytest.fixture
-async def container_client() -> AsyncGenerator[ContainerClient, None]:
+async def container_client() -> AsyncGenerator[ContainerClient]:
     client = ContainerClient.from_connection_string(
         f"DefaultEndpointsProtocol=http;AccountName={os.getenv("AZURE_ACCOUNT_NAME")};"
         f"AccountKey={os.getenv("AZURE_ACCOUNT_KEY")};"
