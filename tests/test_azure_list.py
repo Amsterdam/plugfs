@@ -30,7 +30,7 @@ async def container_client() -> AsyncGenerator[ContainerClient]:
 
         # Set up a two-level directory structure with two blobs for use across all tests.
         blob_client = client.get_blob_client("directory/subdirectory/1mb.bin")
-        with open(
+        with open(  # noqa: ASYNC230
             os.path.join(
                 os.path.abspath(os.path.dirname(__file__)), "resources", "1mb.bin"
             ),
@@ -39,7 +39,7 @@ async def container_client() -> AsyncGenerator[ContainerClient]:
             await blob_client.upload_blob(file)
 
         blob_client = client.get_blob_client("directory/subdirectory/10mb.bin")
-        with open(
+        with open(  # noqa: ASYNC230
             os.path.join(
                 os.path.abspath(os.path.dirname(__file__)), "resources", "10mb.bin"
             ),

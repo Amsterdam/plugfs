@@ -146,7 +146,7 @@ class TestLocalAdapter:
     async def test_write_overwrite_existing(self) -> None:
         adapter = LocalAdapter()
         filepath = path.join("/tmp", str(uuid4()))
-        with open(filepath, "wb") as file:
+        with open(filepath, "wb") as file:  # noqa: ASYNC230
             file.write(b"Hello!")
 
         local_file = await adapter.write(filepath, b"Hello world!")
@@ -180,7 +180,7 @@ class TestLocalAdapter:
 
         assert await local_file.size == 12
 
-        with open(filepath, "rb") as file:
+        with open(filepath, "rb") as file:  # noqa: ASYNC230
             data = file.read()
 
         assert data == b"Hello world!"
@@ -191,13 +191,13 @@ class TestLocalAdapter:
     async def test_write_iterator_overwrite_existing(self) -> None:
         adapter = LocalAdapter()
         filepath = path.join("/tmp", str(uuid4()))
-        with open(filepath, "wb") as file:
+        with open(filepath, "wb") as file:  # noqa: ASYNC230
             file.write(b"Hello!")
 
         local_file = await adapter.write_iterator(filepath, self.iterator())
         assert await local_file.size == 12
 
-        with open(filepath, "rb") as file:
+        with open(filepath, "rb") as file:  # noqa: ASYNC230
             data = file.read()
 
         assert data == b"Hello world!"
@@ -245,7 +245,7 @@ class TestLocalAdapter:
         adapter = LocalAdapter()
         file_path = path.join("/tmp", str(uuid4()))
 
-        with open(file_path, "wb") as file:
+        with open(file_path, "wb") as file:  # noqa: ASYNC230
             file.write(b"Hello world!")
 
         await adapter.delete(file_path)

@@ -27,7 +27,7 @@ async def container_client() -> AsyncGenerator[ContainerClient]:
         await client.create_container()
 
         blob_client = client.get_blob_client("/1mb.bin")
-        with open(
+        with open(  # noqa: ASYNC230
             os.path.join(
                 os.path.abspath(os.path.dirname(__file__)), "resources", "1mb.bin"
             ),
@@ -36,7 +36,7 @@ async def container_client() -> AsyncGenerator[ContainerClient]:
             await blob_client.upload_blob(file)
 
         blob_client = client.get_blob_client("/10mb.bin")
-        with open(
+        with open(  # noqa: ASYNC230
             os.path.join(
                 os.path.abspath(os.path.dirname(__file__)), "resources", "10mb.bin"
             ),
@@ -45,7 +45,7 @@ async def container_client() -> AsyncGenerator[ContainerClient]:
             await blob_client.upload_blob(file)
 
         blob_client = client.get_blob_client("/directory/256kb.bin")
-        with open(
+        with open(  # noqa: ASYNC230
             os.path.join(
                 os.path.abspath(os.path.dirname(__file__)),
                 "resources",
@@ -57,7 +57,7 @@ async def container_client() -> AsyncGenerator[ContainerClient]:
             await blob_client.upload_blob(file)
 
         blob_client = client.get_blob_client("/directory/subdirectory/nested_file")
-        with open(
+        with open(  # noqa: ASYNC230
             os.path.join(
                 os.path.abspath(os.path.dirname(__file__)),
                 "resources",
